@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #09090b;
+  --color-bg-elevated: #111113;
+  --color-bg-card: #18181b;
+  --color-bg-soft: #1c1c21;
+  --color-border: #27272a;
+  --color-border-subtle: #1f1f23;
+
+  --color-ink: #fafafa;
+  --color-ink-muted: #a1a1aa;
+  --color-ink-faint: #71717a;
+
+  --color-accent: #34d399;
+  --color-accent-dim: #10b981;
+  --color-accent-soft: rgba(52, 211, 153, 0.1);
+  --color-accent-glow: rgba(52, 211, 153, 0.25);
+
+  --color-protein: #60a5fa;
+  --color-carbs: #fbbf24;
+  --color-fat: #f472b6;
+  --color-danger: #f87171;
+  --color-streak: #fb923c;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(52, 211, 153, 0.07), transparent),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgba(96, 165, 250, 0.04), transparent),
+    radial-gradient(ellipse 40% 30% at 0% 100%, rgba(244, 114, 182, 0.03), transparent),
+    var(--color-bg);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Desktop scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+/* Reusable hover surfaces */
+.surface-card {
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+  border-radius: 1rem;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.surface-card:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 12%, transparent),
+    0 12px 40px -12px rgba(0, 0, 0, 0.5),
+    0 0 32px -8px var(--color-accent-glow);
+  transform: translateY(-2px);
+}
+
+.surface-card-static {
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-bg-elevated);
+  border-radius: 1rem;
+}
+
+.nav-link {
+  position: relative;
+  color: var(--color-ink-faint);
+  transition: color 0.2s ease;
+}
+.nav-link:hover {
+  color: var(--color-ink);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+  border-radius: 999px;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+.nav-link.active {
+  color: var(--color-ink);
+}
+
+.input-field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-soft);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.input-field::placeholder {
+  color: var(--color-ink-faint);
+}
+.input-field:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-border));
+  background: var(--color-bg-elevated);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes scan-line {
+  0% { top: 8%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 88%; opacity: 0; }
+}
+.scan-line {
+  animation: scan-line 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+.pulse-ring {
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float-slow {
+  animation: float 5s ease-in-out infinite;
+}
