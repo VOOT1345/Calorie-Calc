@@ -1,4 +1,4 @@
-# NutriAI
+# Calorie-Calc
 
 Mobile-first Cal AI–style nutrition tracker with Gemini Vision food scanning and Supabase backend.
 
